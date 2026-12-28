@@ -10,4 +10,4 @@
  * covers and what it misses.
  */
 export const RENDER_DIGEST =
-  "37815fad7ca2b6d2439297f3f9f44b041d26fcac72e37ad741d915205fb05e8e";
+  "27bf094fb7dee793df9114f92994c89ae9e4d9c3fc9334cea3304cfb75806eef";
