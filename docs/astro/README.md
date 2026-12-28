@@ -60,6 +60,7 @@ This writes `src/components/ColophonMeta.astro`. Add it to your layout's
 ---
 import ColophonMeta from "../components/ColophonMeta.astro";
 ---
+
 <html>
   <head>
     <ColophonMeta />
