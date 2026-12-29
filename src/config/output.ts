@@ -4,9 +4,8 @@ import { DEFAULT_QUALITY } from "./defaults.js";
  * The settings for how a finished picture is encoded, checked here rather than
  * in `validate/`, which checks keys and the names of closed sets.
  *
- * They are in a file of their own rather than beside the other resolvers
- * because `resolve.ts` is already close enough to the FTA threshold that the
- * next thing added to it would push it over.
+ * They are in a file of their own because `resolve.ts` already holds a resolver
+ * for most of the other config fields.
  */
 
 /**

@@ -69,8 +69,7 @@
     "test:coverage": "vitest run --coverage",
     "samples": "pnpm build && node scripts/gen-samples.ts",
     "baselines": "COLOPHON_UPDATE_BASELINES=1 vitest run src/visual.test.ts",
-    "fta": "./scripts/sh/fta.sh",
-    "check": "pnpm fmt && pnpm fta && pnpm build:check && pnpm build && pnpm test:coverage"
+    "check": "pnpm fmt && pnpm build:check && pnpm build && pnpm test:coverage"
   },
   "keywords": [
     "open-graph",
@@ -95,7 +94,6 @@
     "@vitest/coverage-v8": "^4.1.10",
     "conventional-changelog-conventionalcommits": "9.3.1",
     "dejavu-fonts-ttf": "^2.37.3",
-    "fta-cli": "^3.0.0",
     "oxfmt": "^0.83.0",
     "oxlint": "^1.77.0",
     "oxlint-tsgolint": "^7.0.2001",

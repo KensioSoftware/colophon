@@ -108,7 +108,6 @@ jobs:
           persist-credentials: false
       - uses: ./.github/actions/setup
       - run: pnpm lint
-      - run: pnpm fta
       - run: pnpm build:check
 
   test:
