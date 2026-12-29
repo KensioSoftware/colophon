@@ -104,7 +104,7 @@
   "dependencies": {
     "@resvg/resvg-js": "^2.6.2",
     "@shikijs/themes": "^4.3.1",
-    "fontkit": "^2.0.4",
+    "fontkit": "^3.0.0",
     "gray-matter": "^4.0.3",
     "sharp": "^0.35.3",
     "shiki": "^4.3.1"
