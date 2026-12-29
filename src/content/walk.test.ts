@@ -1,4 +1,4 @@
-import { mkdtemp, mkdir, rm, writeFile } from "node:fs/promises";
+import { mkdtemp, mkdir, readdir, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 
@@ -13,7 +13,7 @@ import {
 } from "@kensio/smartass";
 import { afterEach, beforeEach, describe, it } from "vitest";
 
-import { walkContent } from "./walk.js";
+import { maxOpenFiles, walkContent } from "./walk.js";
 
 describe("walkContent", () => {
   let dir: string;
@@ -199,6 +199,39 @@ describe("walkContent", () => {
     assertArrayEquals(
       files.map((file) => file.slug).toSorted((a, b) => a.localeCompare(b)),
       ["one", "two"],
+    );
+  });
+
+  it("returns more files than it opens at once in directory order", async () => {
+    // Given more posts than the limit, each titled with its own filename. The
+    // earlier ones are longer, so they tend to finish reading later.
+    const total = maxOpenFiles * 2 + 1;
+    await Promise.all(
+      Array.from({ length: total }, (_, index) => {
+        const name = `${String(index).padStart(3, "0")}.md`;
+        const body = "x".repeat((total - index) * 2000);
+        return write(name, `---\ntitle: ${name}\n---\n${body}`);
+      }),
+    );
+
+    // When the tree is walked.
+    const files = await walkContent({
+      dir,
+      defaultTemplate: "card",
+      props: (frontmatter) => ({ title: frontmatter["title"] }),
+    });
+
+    // Then the files come back in the order the directory lists them, each
+    // with its own props.
+    const listed = await readdir(dir);
+    assertArrayLength(listed, total);
+    assertArrayEquals(
+      files.map((file) => file.contentPath),
+      listed,
+    );
+    assertArrayEquals(
+      files.map((file) => file.props["title"]),
+      listed,
     );
   });
 });
