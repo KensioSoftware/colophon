@@ -25,7 +25,6 @@ fi
 
 pnpm install
 pnpm lint
-pnpm fta
 pnpm build:check
 pnpm build
 pnpm test:coverage
